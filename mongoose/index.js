@@ -29,6 +29,19 @@ app.get("/users", async (req, res) => {
   const users = await userModel.find();
   res.send(users);
 });
+
+// patch
+app.patch("/edituser/:userID", async (req, res) => {
+  const userID = req.params.userID;
+  const payload = req.body;
+  try {
+    const query = await userModel.findByIdAndUpdate({ _id: userID }, payload);
+    res.send("user updated");
+  } catch (error) {
+    console.log(error);
+  }
+});
+
 app.listen(8080, async () => {
   try {
     await connection;
