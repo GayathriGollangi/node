@@ -42,6 +42,18 @@ app.patch("/edituser/:userID", async (req, res) => {
   }
 });
 
+// Delete
+app.delete("/removeuser/:userID", async (req, res) => {
+  const userID = req.params.userID;
+  try {
+    const query = await userModel.findByIdAndDelete({ _id: userID });
+    res.send(`user id has ${userID} been deleted`);
+  } catch (error) {
+    console.log("error", error);
+  }
+});
+
+// connection
 app.listen(8080, async () => {
   try {
     await connection;
