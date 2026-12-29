@@ -1,5 +1,6 @@
 const express = require("express");
 const { connection } = require("./database");
+const { userModel } = require("./user/userSchema");
 const app = express();
 
 app.use(express.json());
@@ -11,9 +12,22 @@ app.get("/", (req, res) => {
 });
 
 // POST
-app.post("/createuser", (req, res) => {
-  console.log(req.body);
-  res.send("User Created");
+app.post("/createuser", async (req, res) => {
+  try {
+    const data = req.body;
+    //   console.log(data);
+    const user = new userModel(req.body);
+    await user.save();
+
+    res.send("User Created");
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+app.get("/users", async (req, res) => {
+  const users = await userModel.find();
+  res.send(users);
 });
 app.listen(8080, async () => {
   try {
