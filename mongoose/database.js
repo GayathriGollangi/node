@@ -1,6 +1,10 @@
 const mongoose = require("mongoose");
 
-const connection = mongoose.connect("mongodb://127.0.0.1:27017/heros");
+require("dotenv").config();
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8"]);
+const connection = mongoose.connect(process.env.MONGO_URL);
 
 module.exports = {
   connection,
