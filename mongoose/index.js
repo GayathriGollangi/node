@@ -10,6 +10,11 @@ app.get("/", (req, res) => {
   res.send("Home Page");
 });
 
+// POST
+app.post("/createuser", (req, res) => {
+  console.log(req.body);
+  res.send("User Created");
+});
 app.listen(8080, async () => {
   try {
     await connection;
